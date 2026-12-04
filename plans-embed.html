@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Zaher embed test page: pay, product, plans</title>
+    <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      line-height: 1.5;
+      color: #111;
+    }
+    main {
+      max-width: 1040px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .row {
+      margin: 24px 0;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .split {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .split > .content {
+      flex: 1 1 360px;
+    }
+    .sidebar {
+      width: 380px;
+      max-width: 100%;
+    }
+    .article {
+      max-width: 640px;
+    }
+    .dark {
+      background: #0f1115;
+      color: #e8e8ea;
+    }
+    .dark .row {
+      border-color: #2a2d33;
+    }
+    .zaher-pay-button {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #111;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    code {
+      background: #f3f3f3;
+      padding: 2px 4px;
+      border-radius: 4px;
+      color: #111;
+    }
+    </style>
+    <!--
+    Zaher dev environment: store "hithere" on the test database.
+    One script for pay links, the product embed and plans.
+      membership   "TEST plans embed (delete me)", slug test-plans-embed
+      plans        Basic 49de42e0…, Pro e39a1ae6… (monthly + yearly, 7-day card trial)
+      pay link     checker-embed-link
+      product      441bd83e… (digital, the product embed)
+    Redirects land on thanks.html, which prints the query string.
+    Add ?both=1 to the page URL to also load /embed/v1/pay.js (the old URL,
+    served the same file): every overlay must still open once per click and
+    every plans embed mount once (one run per page).
+  -->
+    <script defer src="https://zaher-dev.com/embed/v1/zaher.js"></script>
+    <script>
+    "use strict";
+    if (new URLSearchParams(location.search).get("both") === "1") {
+      const s = document.createElement("script");
+      s.src = "https://zaher-dev.com/embed/v1/pay.js";
+      document.head.append(s);
+    }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Embed test page</h1>
+      <p>Query string after a redirect: <code id="qs">(none)</code></p>
+
+      <div class="row">
+        <p>1. Pay link overlay (reference <code>user_42</code>)</p>
+        <a
+          class="zaher-pay-button"
+          data-reference="user_42"
+          data-zaher-overlay
+          href="https://hithere.zaher-dev.com/en/pay/checker-embed-link"
+          >Pay</a
+        >
+      </div>
+
+      <div class="row">
+        <p>
+          1b. Product embed overlay (reference <code>acct_42</code>, redirect
+          back to this page)
+        </p>
+        <a
+          class="zaher-pay-button"
+          data-redirect-url="https://zaher-app.github.io/test-site/thanks.html?from=product"
+          data-reference="acct_42"
+          data-zaher-overlay
+          href="https://hithere.zaher-dev.com/en/pay/p/441bd83e-1587-468f-9dca-8c1afb8b5626"
+          >Buy</a
+        >
+      </div>
+
+      <div class="row">
+        <p>2. Plans, Cards, all plans</p>
+        <div
+          data-layout="cards"
+          data-theme="light"
+          data-zaher-plans="https://hithere.zaher-dev.com/en/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+        >
+          <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+        </div>
+      </div>
+
+      <div class="row split">
+        <div class="content">
+          <p>
+            3. Plans, List, two plans (<code>data-plans</code>), in a 380 px
+            sidebar →
+          </p>
+        </div>
+        <aside class="sidebar">
+          <div
+            data-layout="list"
+            data-plans="49de42e0-2adb-46d8-b399-3f6e333205ad,e39a1ae6-acd8-46d1-91a2-f0294efa15ec"
+            data-theme="light"
+            data-zaher-plans="https://hithere.zaher-dev.com/ar/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+          >
+            <a href="https://hithere.zaher-dev.com/ar/product/test-plans-embed"
+              ><bdi>عرض الباقات</bdi></a
+            >
+          </div>
+        </aside>
+      </div>
+
+      <article class="row article">
+        <p>
+          4. Plans, Compact, locked to yearly (<code>data-cycle="1y"</code>), in
+          an article column. Some article text before the embed.
+        </p>
+        <div
+          data-cycle="1y"
+          data-layout="compact"
+          data-theme="auto"
+          data-zaher-plans="https://hithere.zaher-dev.com/en/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+        >
+          <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+        </div>
+        <p>Article text after the embed.</p>
+      </article>
+    </main>
+
+    <section class="dark">
+      <main>
+        <div class="row">
+          <p>
+            5. Plans, Cards, <code>data-theme="dark"</code> on a dark section
+          </p>
+          <div
+            data-layout="cards"
+            data-theme="dark"
+            data-zaher-plans="https://hithere.zaher-dev.com/en/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+          >
+            <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <main>
+      <div class="row">
+        <p>6. Plans, Cards, benefits hidden and no featured highlight</p>
+        <div
+          data-benefits="hide"
+          data-featured="off"
+          data-layout="cards"
+          data-theme="light"
+          data-zaher-plans="https://hithere.zaher-dev.com/en/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+        >
+          <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <p>
+          6b. Plans, Cards, reference <code>acct_42</code> and a redirect back
+          to this page
+        </p>
+        <div
+          data-layout="cards"
+          data-redirect-url="https://zaher-app.github.io/test-site/thanks.html?from=plans"
+          data-reference="acct_42"
+          data-theme="light"
+          data-zaher-plans="https://hithere.zaher-dev.com/en/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+        >
+          <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <p>
+          6c. Plans, invalid reference (<code>a b</code>): the plans show, the
+          console warns, Subscribe carries no reference
+        </p>
+        <div
+          data-layout="cards"
+          data-reference="a b"
+          data-theme="light"
+          data-zaher-plans="https://hithere.zaher-dev.com/en/embed/plans/0cf4ead6-b94b-4563-a1a3-40e22e223266"
+        >
+          <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <p>
+          7. Bad URL (not an embed plans URL): left alone, only the link shows
+        </p>
+        <div
+          data-layout="cards"
+          data-zaher-plans="https://hithere.zaher-dev.com/en/product/test-plans-embed"
+        >
+          <a href="https://hithere.zaher-dev.com/en/product/test-plans-embed">View plans</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+    "use strict";
+    document.getElementById("qs").textContent = location.search || "(none)";
+    </script>
+  </body>
+</html>
